@@ -1,0 +1,6 @@
+# Continue NorBoard in another ChatGPT account
+1. Extract this archive locally. Upload this document, README, methodology, research plan, validation notes and manifest to the new chat (or put them into the repo). Upload individual raw inputs as needed; the full archive may exceed an account's upload limits.
+2. Open dashboard/NorBoard_v10_audit.html locally. Keep it as the legacy benchmark; do not overwrite its results silently.
+3. Give the new assistant this instruction: “Continue NorBoard using the attached handover. First audit the raw data and reproduce the 2026 benchmark with a tested Python engine. Then perform a literature review and historical dataset coverage audit before implementing the longitudinal US study. Preserve the parked UK work. Do not assume the legacy results are correct.”
+4. Repository: https://github.com/Thranduil02/norboard. In the previous chat it was empty and read-only; only Ma1achy was listed as connected. Recheck permissions on the receiving account. No commits are included beyond the local artifacts here.
+5. Use the SHA256 manifest to verify copies. Keep large data files out of ordinary Git history; use manifests and external storage or releases subject to redistribution permissions. No source licensing audit has been performed.
