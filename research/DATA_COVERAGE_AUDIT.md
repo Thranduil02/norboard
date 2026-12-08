@@ -119,3 +119,18 @@ Keep raw data out of Git (repo is public). Recommended: a **private Zenodo or OS
 private repository) holding the raw files exactly as downloaded, with `data/manifests/*.csv` in this repo recording
 URL, access date, SHA-256 and licence, plus a fetch script for sources that allow automated download. Publish only
 derived results whose upstream terms permit it (check CallTheMap, and the FL/IN/CO/WI/NC/UT state terms).
+
+## Update, 8 December 2026: sources used for the historical series
+
+- **Algara & Amlani (2021), doi:10.7910/DVN/DGUMFI** — CC0 confirmed on the Dataverse record; county presidential
+  returns 1868–2020 and the authors' state-level file (`1868_2020_presvote.dta`, md5 matches Dataverse). Used for the
+  1932–2020 presidential series with two-party margins. Defects found: St. Louis County, MO, total is exactly twice its
+  two-party vote 1932–2016; Sussex County, DE, 1952 Democratic vote about a ninth of neighbouring years; county returns
+  disagree with the state result by more than one point in 20 state-years 1932–2020 (NY minor-party lines, AL 1948,
+  1964, 1968, SC 1952 and others), all excluded; 1960 unpledged AL/MS electors recorded as Democratic (corrected).
+- **Census decennial county counts 1900–1990 (Forstall 1995)** — the census.gov `cencounts` files, fetched from the
+  University of North Texas End-of-Term web archive (the live census.gov and NBER copies were unreachable). US
+  government work.
+- **MEDSL county presidential returns** — not used: the Dataverse download requires a guestbook form, which was not
+  submitted on the user's behalf.
+- **Heideman (2026) v1.0.0** — defects reported in `docs/RESULTS_HISTORICAL_PRES_SENATE.md`.

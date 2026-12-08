@@ -1,5 +1,6 @@
 # Raw and derived data are not stored in Git (public repo; licences unaudited). See data/README.md.
 data/raw/
+data/raw
 data/uk/
 data/processed/
 data/external/
