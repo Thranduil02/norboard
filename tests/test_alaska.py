@@ -15,3 +15,15 @@ def test_overvote_exhausts():
 def test_two_skips_exhaust_one_skip_does_not():
     r = tabulate([[1]] * 3 + [[2]] * 3 + [[3, None, 2], [3, None, None, 1]], [1] * 8)
     assert r[-1] == {1: 3, 2: 4}
+
+from norboard.alaska import pairwise_preference, critical_alpha_numeric
+
+def test_pairwise_preference():
+    assert pairwise_preference([3, 2, 1], 1, 2) == 2
+    assert pairwise_preference([3, 'OV', 1], 1, 2) is None
+    assert pairwise_preference([None, None, 1], 1, 2) is None
+    assert pairwise_preference([None, 1], 1, 2) == 1
+
+def test_numeric_critical_alpha():
+    assert abs(critical_alpha_numeric(lambda a: 2.0 - a) - 2.0) < 1e-3
+    assert critical_alpha_numeric(lambda a: 1.0 + a) == float('inf')

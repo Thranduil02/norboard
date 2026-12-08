@@ -63,3 +63,32 @@ def test_weight_conservation():
     a, b, V, P, A = units()
     w = M.norwegian_weights(P, A, 1.8)
     assert w.sum() == pytest.approx(P.sum() + 1.8 * A.sum(), rel=1e-12)
+
+
+# --- fixed-maps family -----------------------------------------------------------------------------------------
+def test_lf_matches_direct_formulas():
+    a, b, V, P, A = units()
+    for alpha in (0.0, 1.8, 3.9, 25.0):
+        assert M.lf_margin(M.lf_coefficients(a, b, V, P, A, 'M2'), alpha) == pytest.approx(M.norwegian_margin(a, b, V, P, A, alpha), rel=1e-12)
+        assert M.lf_margin(M.lf_coefficients(a, b, V, P, A, 'M3'), alpha) == pytest.approx(M.ballot_margin(a, b, V, P, A, alpha), rel=1e-12)
+
+def test_unit_model_winner_take_all():
+    a = [60., 40.]; b = [40., 60.]; V = [100., 100.]; P = [3., 1.]; A = [0., 2.]
+    c = M.lf_coefficients(a, b, V, P, A, 'M2U')
+    assert M.lf_margin(c, 0) == pytest.approx(100 * (3 - 1) / 4)
+    assert M.lf_margin(c, np.inf) == pytest.approx(-100.0)
+    x = M.lf_critical_alpha(c)          # (3 - 1 - 2x) = 0 -> x = 1
+    assert x == pytest.approx(1.0) and M.lf_margin(c, x) == pytest.approx(0, abs=1e-12)
+
+def test_lf_critical_alpha_agrees_with_closed_form():
+    a = np.array([700., 30]); b = np.array([300., 70]); V = np.array([1000., 100]); P = np.array([1e5, 1e3]); A = np.array([10., 1e4])
+    assert M.lf_critical_alpha(M.lf_coefficients(a, b, V, P, A, 'M2')) == pytest.approx(M.critical_alpha(a, b, V, P, A))
+
+def test_land_only_limit():
+    a, b, V, P, A = units(); d = (a - b) / V
+    assert M.lf_margin(M.lf_coefficients(a, b, V, P, A, 'M2'), np.inf) == pytest.approx(100 * np.sum(A * d) / A.sum())
+
+def test_norway_land_share_and_inverse():
+    assert M.NORWAY_LAMBDA == pytest.approx(0.0950, abs=5e-4)
+    al = M.alpha_for_land_share(M.NORWAY_LAMBDA, 1e6, 1e4)
+    assert M.land_share(1e6, 1e4, al) == pytest.approx(M.NORWAY_LAMBDA)

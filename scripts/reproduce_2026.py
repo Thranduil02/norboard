@@ -15,7 +15,7 @@ def main():
     ap.add_argument('raw'); ap.add_argument('legacy'); ap.add_argument('out'); ap.add_argument('--use-processed')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    recs, flags, akres = build_2026.build(a.raw, a.use_processed)
+    recs, flags, akres, _ = build_2026.build(a.raw, a.use_processed)
     s, i, end, old = legacy_data(a.legacy)
     oldk = {(r['office'], r['race']): r for r in old}
     newk = {(r['office'], r['race']): r for r in recs}
