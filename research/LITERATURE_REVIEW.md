@@ -51,13 +51,15 @@ dimensionless invariant is the **land share of total weight**, λ = αA / (P + �
 
 | | P | A (km²) | ρ = P/A | λ at α = 1.8 |
 |---|---:|---:|---:|---:|
+| Norway, 2025 allocation (inhabitants 1.1.2024) | 5,550,203 | 323,808 (incl. fresh water) | 17.1 | 9.5% |
 | Norway, 2012 allocation basis | 4,985,870 | 323,785 (incl. fresh water) | 15.4 | 10.5% |
 | United States, 2025 est. / 2026 Gazetteer land | 341,784,857 | 9,152,136 | 37.3 | 4.6% |
 
-Matching Norway's λ (equivalently α/ρ) in the US requires **α ≈ 4.4**, not 1.8. Using 1.8 in the US gives land under
-half the relative weight it has in Norway. Recommendation: report results against λ (or α/ρ) as the primary axis,
-with α = 1.8 and α ≈ 4.4 as the two named reference points, and recompute the Norwegian reference with the current
-(2024) allocation figures and with fresh water included on the US side as a sensitivity.
+Matching Norway's current λ (equivalently α/ρ) in the US requires **α ≈ 3.92**, not 1.8 (the 2012 figures give 4.4;
+Norway's λ falls as its population grows, because 1.8 is fixed). Using 1.8 in the US gives land under half its
+relative weight in Norway. Recommendation: report against λ as the primary axis, with α = 1.8 and α = 3.92 as the two
+named reference points, and test fresh water included on the US side as a sensitivity. Applying 1, 3, 5, … divisors to
+the 2025 figures reproduces all 19 official constituency seat numbers (`norway.apportion`).
 
 ## 3. Malapportionment
 
@@ -122,7 +124,7 @@ vote; "population and area" apportionment counterfactual; "malapportionment" cou
 
 1. Describe M2/M3 as within-contest analogues; make experiment E (apportionment between districts, à la Norway) a
    first-class model, not a side experiment.
-2. Use λ (or α/ρ) as the headline sensitivity axis; report α = 1.8 and the Norway-equivalent α ≈ 4.4.
+2. Use λ (or α/ρ) as the headline sensitivity axis; report α = 1.8 and the Norway-equivalent α = 3.92.
 3. Add a fresh-water-inclusive area variant (Norway's definition), using inland water only.
 4. Report the Samuels–Snyder MAL index for each weighting and year.
 5. Report a county-versus-precinct MAUP diagnostic where precinct data exist (2016–2024).
@@ -137,6 +139,7 @@ vote; "population and area" apportionment counterfactual; "malapportionment" cou
 | Kommunal- og distriktsdepartementet (2024), *Fordeling av mandatene for stortingsvalget i 2025*, regjeringen.no | search snippet: 2022 amendment, recalculation each election |
 | Kartverket / KMD (2020), *Valgdistriktenes areal – 2021*, regjeringen.no PDF | definition incl. fresh water seen |
 | KRD (2012), *Fylkesfordeling av stortingsmandater 2013–2017*, regjeringen.no PDF | totals 323,785 km², 4,985,870; divisors 1,3,5,… seen |
+| KDD (2024), *Mandatfordeling 2024, med virkning for stortingsvalget i 2025*, regjeringen.no PDF | full 19-row table seen; totals computed here |
 | NOU 2020:6 *Frie og hemmelige valg – Ny valglov* | record seen; area-factor majority position only via a consultation response (V. Sætre) — **unverified** |
 | The 2025 Norwegian election, *West European Politics* (2026), doi:10.1080/01402382.2026.2646662 | search snippet only; authors not retrieved |
 | Aardal, B. (2011) The Norwegian electoral system and its political consequences, *World Political Science* 7(1) | abstract seen |
