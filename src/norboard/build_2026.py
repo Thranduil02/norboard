@@ -42,7 +42,7 @@ def wyoming_governor(raw, tmp):
         out[sh + ' County'] = {str(hdr[k]).replace('\n', ' ').rsplit(' (', 1)[0]: tot[k] for k in range(gi, j)}
     return out
 
-def build(raw, processed_intersections=None, tmp=None, alpha=1.8):
+def build(raw, processed_intersections=None, tmp=None, alpha=1.8):  # 1.8 = V10 reproduction; models use ALPHA_DEFAULT
     tmp = tmp or tempfile.mkdtemp()
     races, local = load_inputs(raw)
     gz = _ex(f'{raw}/2026_Gaz_counties_national.zip', os.path.join(tmp, 'gaz'))

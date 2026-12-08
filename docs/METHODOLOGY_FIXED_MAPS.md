@@ -42,9 +42,10 @@ fixed in absolute terms since 2005. Its effect depends on density through the la
 - United States (2025 county estimates; 2026 Gazetteer land): P = 341,784,857, A = 9,152,136 km², λ(1.8) = 4.60%.
 - **US α giving Norway's land share: 3.92.**
 
-Reference points reported: α = 1.8 (literal), α = 3.92 (Norway-equivalent national share), and for M2 a per-contest α
-giving land a 9.5% share *within each contest* (Norway applies one national coefficient, so this variant is a
-sensitivity, not the reference). Within a contest the land share at α = 1.8 ranges from about 1% (dense districts) to
+**Default α = 3.92** (decision of 8 December 2026; exact value 3.9218, fixed at 3.92 for reproducibility;
+`norboard.ALPHA_DEFAULT`). α = 1.8 is kept as the literal Norwegian reference, and for M2 a per-contest α giving land a
+9.5% share *within each contest* is a sensitivity (Norway applies one national coefficient). The V10 reproduction
+still uses 1.8, as V10 did. Within a contest the land share at α = 1.8 ranges from about 1% (dense districts) to
 78% (Alaska at-large).
 
 ## Alaska
