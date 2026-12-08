@@ -29,7 +29,7 @@ the catalogue/landing page was read. Dataverse, Zenodo and census.gov downloads 
 | VEST precinct shapefiles (2016 onwards), Harvard Dataverse | general-election offices | precinct polygons | see Dataverse | record |
 | ICPSR 1 / 13 / 8611 historical returns | 1824–1990 | county | ICPSR terms | record |
 | Dave Leip's Atlas | President 1912–2024; Senate, House, Governor (various) | county, CD, New England towns | **licensed** (institutional) | record |
-| CallTheMap 2026 (in hand) | 2026 House, Senate, Governor, statewide | county / county part | **unknown** | in hand |
+| CallTheMap 2026 (in hand) | 2026 House, Senate, Governor, statewide | county / county part | open access (user, 8 Dec 2026); licence text to record | in hand |
 
 ### Heideman v1.0.0 — what the files show
 - County rows per year: President 3,107–3,109; House 2,769 (1990) to 3,107; Senate 1,873–2,288 (32 contiguous states
@@ -131,6 +131,12 @@ derived results whose upstream terms permit it (check CallTheMap, and the FL/IN/
 - **Census decennial county counts 1900–1990 (Forstall 1995)** — the census.gov `cencounts` files, fetched from the
   University of North Texas End-of-Term web archive (the live census.gov and NBER copies were unreachable). US
   government work.
-- **MEDSL county presidential returns** — not used: the Dataverse download requires a guestbook form, which was not
-  submitted on the user's behalf.
+- **MEDSL county presidential returns 2000–2024** (doi:10.7910/DVN/VOQCHQ, v20, CC0) — downloaded by the user through
+  the Dataverse guestbook. Used as an independent county-level check (`scripts/crosscheck_medsl.py`). It found that
+  Kansas City, MO, is missing from Heideman from 2004 (President and Senate; House from 2000). Missouri's presidential
+  returns 2004–2024 now come from MEDSL and Missouri Senate 2004–2024 is excluded; afterwards all 336 state-years agree
+  (mean |ΔG| 0.003 points). MEDSL quirks handled: 2024 'TOTAL VOTES CAST', undervote and overvote rows; Kansas City
+  coded 2938000 or 36000.
+- **Heideman candidate spellings** — some candidates are spelled differently by county (Kansas 2016 Senate: 'Moran,
+  Jerry' and 'Jerry Moran'); spellings are now merged within a contest.
 - **Heideman (2026) v1.0.0** — defects reported in `docs/RESULTS_HISTORICAL_PRES_SENATE.md`.

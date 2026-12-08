@@ -39,6 +39,30 @@ WON_OUTRIGHT_BELOW_50 = {('senate', 1996, 'GA')}
 # (GA 1992: Coverdell 635,118 v Fowler 618,774; GA 2008: Chambliss 1,228,033 v Martin 909,923).
 RUNOFF_ROUND_IN_SOURCE = {('senate', 1992, 'GA'), ('senate', 2008, 'GA')}
 STATE_TOTAL = {}  # (year, state, office) -> statewide votes in the source
+# Kansas City, Missouri (reported apart from Jackson County) is missing from the source for President 2004-2024 and
+# Senate 2004-2024 (Jackson's share of the state's votes falls from 11.5% in 2000 to 6.7%; MEDSL and the official
+# totals include it). The completeness test cannot see an omission that persists in every neighbouring contest; it
+# was found by the county-level comparison with MEDSL (scripts/crosscheck_medsl.py). President: Missouri is taken
+# from MEDSL (CC0) for those years. Senate: no second county source, so the contests are excluded.
+MEDSL_SUBSTITUTE = {('president', y, 'MO') for y in range(2004, 2025, 4)}
+KANSAS_CITY_MISSING = {('senate', y, 'MO') for y in (2004, 2006, 2010, 2012, 2016, 2018, 2022, 2024)}
+
+
+def medsl_rows(path, keys):
+    """MEDSL county presidential rows for the (office, year, state) keys, in the source's long schema."""
+    d = pd.read_csv(path, dtype={'county_fips': str})
+    yrs = {k[1] for k in keys}
+    sts = {k[2] for k in keys}
+    d = d[d.year.isin(yrs) & d.state_po.isin(sts) & d.party.notna() & d.county_fips.notna()].copy()
+    d['county_fips'] = d.county_fips.str.zfill(5).replace({'2938000': '29095', '36000': '29095'})
+    tot = d[d['mode'] == 'TOTAL'].groupby(['year', 'county_fips']).size()
+    d = d[np.where(d.set_index(['year', 'county_fips']).index.isin(tot.index), d['mode'] == 'TOTAL', True)]
+    d = d.groupby(['year', 'state_po', 'county_fips', 'candidate', 'party'], as_index=False).candidatevotes.sum()
+    return pd.DataFrame({'year': d.year, 'office': 'president', 'state_po': d.state_po, 'county_fips': d.county_fips,
+                         'candidate': d.candidate.str.title(), 'party': d.party,
+                         'party_group': d.party.map({'DEMOCRAT': 'DEM', 'REPUBLICAN': 'REP'}).fillna('OTHER'),
+                         'votes': d.candidatevotes, 'stage': 'general', 'quality_flag': '',
+                         'source': 'medsl_countypres_2000_2024'})
 
 def contests(long):
     x = long[long.office.isin(['president', 'senate'])].copy()
@@ -69,8 +93,26 @@ def reference_shares(long):
             if len(near) >= 2:
                 TYPICAL[(int(r.year), r.office, f)] = float(near.share.median())
 
+def _name_key(s):
+    """Spelling-insensitive key: 'Moran, Jerry' = 'Jerry Moran'; 'Kirsten E. Gillibrand' = 'Kirsten E Gillibrand'."""
+    w = re.sub(r'[^a-z ]', ' ', str(s).lower()).split()
+    return ' '.join(sorted(t for t in w if len(t) > 1 and t not in ('jr', 'sr', 'ii', 'iii')))
+
+
+def canonical_names(g):
+    """Merge spellings of one candidate within a contest under the most-voted spelling (the source spells some
+    candidates differently by county, e.g. Kansas 2016 Senate)."""
+    key = g.candidate.map(_name_key)
+    best = g.groupby([key, g.candidate]).votes.sum().sort_values().groupby(level=0).tail(1)
+    canon = {k: c for k, c in best.index}
+    merged = key.map(canon)
+    return g.assign(candidate=np.where(g.candidate.str.startswith(AGG), g.candidate, merged)), \
+        int((merged != g.candidate).sum())
+
+
 def race(office, year, st, g, P, A):
     stage = g.stage.iloc[0]
+    g, renamed = canonical_names(g)
     g = g.assign(cand=np.where(g.candidate.str.startswith(AGG), AGG, g.candidate))
     lines = g.groupby(['cand', 'party_group']).votes.sum().reset_index()
     party = lines.sort_values('votes').groupby('cand').party_group.last().map(PARTY)
@@ -78,7 +120,13 @@ def race(office, year, st, g, P, A):
     lead, run = tot.index[0], tot.index[1]
     row = {'office': office, 'year': year, 'state': st, 'stage': stage, 'leader': lead, 'runner_up': run,
            'leader_party': party[lead], 'runner_party': party[run], 'leader_share': tot.iloc[0] / tot.sum(),
-           'n_candidates': len(tot), 'flags': []}
+           'n_candidates': len(tot), 'flags': ['candidate_spellings_merged'] if renamed else []}
+    if (office, year, st) in KANSAS_CITY_MISSING:
+        row['flags'].append('county_missing_in_source:Kansas_City_MO')
+        row['excluded'] = True
+        return row, None
+    if (office, year, st) in MEDSL_SUBSTITUTE:
+        row['flags'].append('returns_from_MEDSL:Kansas_City_missing_in_main_source')
     pres_total = STATE_TOTAL.get((year, st, 'president'))
     if (office == 'senate' and pres_total and (office, year, st) not in RUNOFF_ROUND_IN_SOURCE
             and tot.sum() < 0.85 * pres_total and tot.iloc[1] / tot.sum() >= 0.05):
@@ -136,6 +184,9 @@ def winner(r, m):
 def main():
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     long = pd.read_parquet(os.path.join(EXT, 'heideman_v1.0.0', 'us_county_results_long.parquet'))
+    sub = long.set_index(['office', 'year', 'state_po']).index.isin(list(MEDSL_SUBSTITUTE))
+    long = pd.concat([long[~sub], medsl_rows(os.path.join(EXT, 'medsl_countypres', 'countypres_2000-2024.csv'),
+                                             MEDSL_SUBSTITUTE)], ignore_index=True)
     pop = pd.read_parquet(os.path.join(out, 'population.parquet')) if os.path.exists(os.path.join(out, 'population.parquet')) else None
     if pop is None:
         pop = H.population(os.path.join(EXT, 'census_popest'), os.path.join(RAW, 'co-est2025-alldata.csv'),

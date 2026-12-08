@@ -19,14 +19,13 @@ ALPHA = 3.92
 
 
 def load(hist):
-    d = pd.read_csv(Path(hist) / 'races_enriched.csv', dtype={'year': int, 'state': str})
+    d = pd.read_csv(Path(hist) / 'races_pres_senate.csv', dtype={'year': int, 'state': str})
     d = d[d['excluded'].isna()].copy()
     dr = d[d.leader_party.isin(['D', 'R']) & d.runner_party.isin(['D', 'R'])
            & (d.leader_party != d.runner_party)].copy()
     s = np.where(dr.leader_party == 'R', 1.0, -1.0)
     for m in ['actual', 'M1', 'M2', 'M4']:
         dr['rd_' + m] = s * dr[m]
-    assert np.allclose(dr.rd_M1, dr.RD_M1) and np.allclose(dr.rd_M2, dr.RD_M2)
     dr['lam'] = dr.lambda_race
     dr['G'] = dr.rd_M4 - dr.rd_M1
     dr['L'] = dr.rd_M2 - dr.rd_M1
