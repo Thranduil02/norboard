@@ -66,8 +66,8 @@ winner. M2 is linear-fractional in α, so each contest crosses at most once and 
 ranked-choice tabulation, one crossing found on a grid from 0 to 10⁴, then bisection).
 
 - 78 contests have a finite critical α (48 House, 13 Senate, 17 governor): 8 at or below 1.8, 9 at or below 3.92,
-  19 at or below 10. All crossings at or below 10 move the seat away from the residents-only Democratic winner (to R,
-  or to the independent in AK-AL); FL-04 (22.85) and SEN-MS (10.25) are the reverse case, where land would undo a
+  19 at or below 10. Every crossing at or below 10 goes from a Democratic to a Republican winner, except AK-AL
+  (Republican to independent); FL-04 (22.85) and SEN-MS (10.25) are the reverse case, where land would undo a
   residents-only Republican gain.
 
 | Contest | Actual | Residents only (α = 0) | M2 at 3.92 | Critical α | Winner below → above |
