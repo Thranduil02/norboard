@@ -114,3 +114,79 @@ def weighted_rcv(sessions, contest_id, P, A, alpha=1.8):
         out[k] = {'rounds': rounds, 'top2': [fin[0][0], fin[1][0]], 'margin': 100 * (fin[0][1] - fin[1][1]) / tot}
     out['unassigned'] = sum(1 for h in hds if h is None)
     return out
+
+
+# --- fixed-maps model family for Alaska (ballots weighted, then ranked-choice tabulation) ----------------------
+def contest_ballots(sessions, contest_id):
+    bl, hds = [], []
+    for s in sessions:
+        r = s['r'].get(contest_id)
+        if r is not None:
+            bl.append(r); hds.append(s['hd'])
+    N = collections.Counter(h for b, h in zip(bl, hds) if any(x is not None for x in b))
+    return bl, hds, N
+
+def ballot_weights_alpha(hds, N, P, A, model, alpha):
+    """Per-ballot weights. M2: district total P+aA shared over its N_d valid ballots (unassigned ballots get the
+    state average); M1/M4 are M2 at alpha=0 / land only; M3: 1 + aA/P per ballot (unassigned: 1)."""
+    Pt, At = sum(P.values()), sum(A.values())
+    Nas = sum(v for k, v in N.items() if k is not None)
+    if model == 'M3':
+        return np.array([1.0 if h is None else 1 + alpha * A[h] / P[h] for h in hds])
+    if model == 'M4':
+        return np.array([At / Nas if h is None else A[h] / N[h] for h in hds])
+    a = 0.0 if model == 'M1' else alpha
+    return np.array([(Pt + a * At) / Nas if h is None else (P[h] + a * A[h]) / N[h] for h in hds])
+
+def signed_rcv_margin(bl, w, lead_cid):
+    rounds = tabulate(bl, w)
+    fin = sorted(rounds[-1].items(), key=lambda kv: -kv[1])
+    m = 100 * (fin[0][1] - fin[1][1]) / sum(rounds[-1].values())
+    return m if fin[0][0] == lead_cid else -m
+
+def pairwise_preference(ballot, x, y):
+    """Which of x, y the ballot ranks higher, applying the same overvote / two-skip exhaustion rules."""
+    skips = 0
+    for c in ballot:
+        if c is None:
+            skips += 1
+            if skips >= 2:
+                return None
+            continue
+        skips = 0
+        if c == 'OV':
+            return None
+        if c == x or c == y:
+            return c
+    return None
+
+def district_unit_signs(bl, hds, lead_cid, other_cid):
+    """County-unit analogue: in each state House district, the head-to-head winner between the two statewide
+    finalists takes the district's whole weight. Unassigned ballots belong to no unit and are excluded."""
+    t = collections.defaultdict(lambda: [0, 0])
+    for b, h in zip(bl, hds):
+        if h is None:
+            continue
+        p = pairwise_preference(b, lead_cid, other_cid)
+        if p == lead_cid:
+            t[h][0] += 1
+        elif p == other_cid:
+            t[h][1] += 1
+    return {h: float(np.sign(v[0] - v[1])) for h, v in t.items()}
+
+def critical_alpha_numeric(f, grid=(0, 0.1, 0.3, 1, 1.8, 3, 5, 10, 30, 100, 300, 1000, 1e4), tol=1e-4):
+    """First positive alpha where f changes sign, by grid search then bisection; inf if none on the grid."""
+    vals = [(a, f(a)) for a in grid]
+    for (a0, f0), (a1, f1) in zip(vals, vals[1:]):
+        if f0 == 0 and a0 > 0:
+            return a0
+        if f0 * f1 < 0:
+            lo, hi, flo = a0, a1, f0
+            while hi - lo > tol * max(1.0, lo):
+                mid = 0.5 * (lo + hi); fm = f(mid)
+                if fm * flo > 0:
+                    lo, flo = mid, fm
+                else:
+                    hi = mid
+            return 0.5 * (lo + hi)
+    return float('inf')

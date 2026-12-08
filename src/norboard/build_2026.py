@@ -69,6 +69,7 @@ def build(raw, processed_intersections=None, tmp=None, alpha=1.8):
     akres = {race: alaska.weighted_rcv(sessions, cid, akP, akA, alpha) for cid, race in rcv_ids.items()}
 
     recs, flags = [], []
+    units = {}  # (office, race) -> local data for the fixed-maps model family
     for (office, rid), g in races[races.office.isin(['House', 'Senate', 'Governor'])].groupby(['office', 'race_id'], sort=True):
         g = g.assign(v=pd.to_numeric(g.votes, errors='coerce')).sort_values('v', ascending=False, kind='stable')
         a = g.iloc[0]; b = g.iloc[1] if len(g) > 1 else None
@@ -78,10 +79,13 @@ def build(raw, processed_intersections=None, tmp=None, alpha=1.8):
                    outcome=a.outcome, units=int((loc.total_votes > 0).sum()),
                    local_vote_gap=int(float(a.total_votes) - loc.total_votes.sum()) if len(loc) and a.total_votes else 0)
         if b is None:                                   # unopposed: fixed outcome
+            units[(office, rid)] = {'kind': 'unopposed'}
             rec.update(actual_margin=100.0, weighted_margin=100.0, ballot_weighted_margin=100.0)
         else:
             rec['actual_margin'] = float(a.share_pct) - float(b.share_pct)
             if a.state == 'AK':
+                units[(office, rid)] = {'kind': 'alaska', 'lead_cid': akres[rid]['actual']['top2'][0], 'other_cid': akres[rid]['actual']['top2'][1],
+                                        'contest': next(c for c, r in rcv_ids.items() if r == rid)}
                 res = akres[rid]
                 name = lambda cid: cands[cid]
                 if office == 'House':                    # legacy: actual = reconstructed final-round margin
@@ -96,12 +100,14 @@ def build(raw, processed_intersections=None, tmp=None, alpha=1.8):
                 V = c.drop(columns='place').drop(columns=['Overvotes', 'Undervotes']).sum(axis=1).values
                 va, vb = c[a.candidate].values, c[b.candidate].values
                 Pp, Aa = P.reindex(fips).values, A.reindex(fips).values
+                units[(office, rid)] = {'kind': 'units', 'a': va, 'b': vb, 'V': V, 'P': Pp, 'A': Aa}
                 rec['weighted_margin'] = models.norwegian_margin(va, vb, V, Pp, Aa, alpha)
                 rec['ballot_weighted_margin'] = models.ballot_margin(va, vb, V, Pp, Aa, alpha)
                 flags.append((rid, 'runner-up (Bextel) absent from CallTheMap county file; used official WY SoS precinct workbook'))
             elif len(loc) == 1 and np.isnan(_orient(loc, a.candidate, b.candidate)).any():
                 # single unit but runner-up absent from local file: reweighting one unit cannot change shares
                 rec['weighted_margin'] = rec['ballot_weighted_margin'] = rec['actual_margin']
+                units[(office, rid)] = {'kind': 'fixed'}
                 flags.append((rid, 'single local unit lacks runner-up; model margins set to actual (exact for one unit)'))
             else:
                 if office == 'House':
@@ -115,6 +121,7 @@ def build(raw, processed_intersections=None, tmp=None, alpha=1.8):
                 V = loc.total_votes.values.astype(float)
                 if np.isnan(va).any() or np.isnan(vb).any() or np.isnan(Pp).any() or np.isnan(Aa).any():
                     flags.append((rid, 'some local units lack candidate or geography data'))
+                units[(office, rid)] = {'kind': 'units', 'a': va, 'b': vb, 'V': V, 'P': Pp, 'A': Aa}
                 rec['weighted_margin'] = models.norwegian_margin(va, vb, V, Pp, Aa, alpha)
                 rec['ballot_weighted_margin'] = models.ballot_margin(va, vb, V, Pp, Aa, alpha)
                 if (V == 0).any():
@@ -124,4 +131,5 @@ def build(raw, processed_intersections=None, tmp=None, alpha=1.8):
         rec['other_party'] = PARTY_OVERRIDES.get((rid, rec['other_candidate']), rec['other_party'])
         recs.append({k: rec[k] for k in SCHEMA})
     order = {'House': 0, 'Governor': 1, 'Senate': 2}
-    return recs, flags, akres
+    ctx = {'units': units, 'ak': {'sessions': sessions, 'P': akP, 'A': akA}}
+    return recs, flags, akres, ctx
