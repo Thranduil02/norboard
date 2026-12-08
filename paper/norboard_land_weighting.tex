@@ -13,28 +13,29 @@
 \setlength{\parskip}{0.6em}
 \newcommand{\todo}[1]{\textcolor{red!70!black}{[#1]}}
 
-\title{Weighting territory: a Norwegian-style area factor\\ applied to US statewide elections, 1932--2024}
+\title{Weighting territory: a Norwegian-style area factor\\ applied to US elections, 1932--2026}
 \author{George Parish\\ \small King's College London}
-\date{\small Draft v0.1 --- 8 December 2026 --- not for circulation}
+\date{\small Draft v0.2 --- 8 December 2026 --- not for circulation}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Norway apportions parliamentary seats between its constituencies in proportion to population plus 1.8 times area in
-square kilometres. We ask what the analogous rule would do to single-winner statewide contests in the United States
+square kilometres. We ask what the analogous rule would do to single-winner contests in the United States
 if each county's result counted in proportion to its population plus $\alpha$ times its land area. The weighted margin
 is an exact mixture of the population-weighted margin $S_P$ and the area-weighted margin $S_A$, so the effect of land
 is $\lambda(S_A-S_P)$, where $\lambda$ is land's share of the total weight, and a contest changes winner at the critical
 coefficient $\alpha^*=\rho\,|S_P/S_A|$ whenever $S_P$ and $S_A$ have opposite signs ($\rho$ is the state's population
 density). We fix $\alpha=3.92$, the value that gives land the same share of weight in the United States as in Norway's
 2025 apportionment (9.5\%), and apply it to county returns for President (1932--2024) and Senate (1990--2024) in the 48
-contiguous states. The gap $G=S_A-S_P$ was small and stable from 1936 to 1996 (mean 3.6 points towards the
+contiguous states, and to the 2026 midterms. The gap $G=S_A-S_P$ was small and stable from 1936 to 1996 (mean 3.6 points towards the
 Republican; within-state trend $-0.01\pm0.23$ points per decade), then grew by $6.8\pm0.6$ points per decade to 22
 points in 2020. Between 1936 and 2020 land's share of the weight halved as population grew, offsetting about 40\% of
 the gap's effect. At $\alpha=3.92$ land weighting changes the presidential winner in 2020 (from $\alpha=3.62$) and would
 have left no Electoral College majority in 1960; in 2016 and 2000 counting residents rather than voters would have
-changed the result before land is added. The effect of weighting territory in US elections is almost entirely a
+changed the result before land is added. In 2026 land changes the winner in nine contests but no chamber majority;
+majorities change only above $\alpha\approx12.5$ (governors), 22 (Senate) and 344 (House). The effect of weighting territory in US elections is almost entirely a
 product of the urban--rural realignment of the last three decades.
 \end{abstract}
 
@@ -57,8 +58,8 @@ kind would do to US results, or how its effect has changed over time.
 We make three contributions. First, we show that for any statewide contest the land-weighted margin is an exact convex
 combination of the population-weighted and area-weighted margins. Everything about the counterfactual --- its
 direction, its size and the coefficient at which it changes the winner --- follows from three numbers per contest:
-the two margins and the state's density. Second, we compute the counterfactual for every presidential and Senate
-contest in the contiguous states from 1990 to 2024 and for the presidency back to 1932, using population for the
+the two margins and the state's density. Second, we compute the counterfactual for the 2026 midterms (House, Senate and governors), for every
+presidential and Senate contest in the contiguous states from 1990 to 2024, and for the presidency back to 1932, using population for the
 election year and a fixed land basis. Third, we show that the effect of land was modest and constant for sixty years
 and has grown about fivefold since 1996, and that this growth comes entirely from the widening gap between how sparse
 and dense counties vote; land's share of the weight has in fact halved.
@@ -135,9 +136,19 @@ report the smallest $\alpha$ at which the national winner differs from the resid
 \section{Data}
 \label{sec:data}
 
+\paragraph{Returns, 2026.} County (and county-by-district) returns for House, Senate and governor from
+\citet{callthemap2026}; House districts are the 2026 plans, assigned to counties by 2020 census blocks. Alaska's
+contests are ranked-choice and are tabulated from the cast-vote records with each ballot weighted before tabulation.
+
 \paragraph{Returns, 1990--2024.} County returns for President (1992--2024) and Senate (1990--2024, regular
-elections) come from \citet{heideman2026}, with candidates summed across party lines and, for Georgia's 1992 and
-2008 Senate contests, the deciding runoff. Margins use all candidates' votes.
+elections) come from \citet{heideman2026}, with candidates summed across party lines, spellings of the same
+candidate merged, and, for Georgia's 1992 and 2008 Senate contests, the deciding runoff. Margins use all
+candidates' votes. We checked the presidential returns for 2000--2024 county by county against the independent
+MEDSL compilation \citep{medsl2025}. The comparison found one material omission: Kansas City, Missouri, which
+reports separately from Jackson County, is missing from the main source from 2004. Missouri's presidential returns
+for 2004--2024 are therefore taken from MEDSL, and Missouri's Senate contests from 2004 are excluded. After this
+correction the two sources agree on all 336 state-years: the mean absolute difference in $G$ is 0.003 points (maximum
+0.61, Maine 2004), and no state's winner differs under any aggregation.
 
 \paragraph{Returns, 1932--2020.} County presidential returns come from \citet{algara2021data}. Because the source's
 all-candidate totals are unreliable in places (St.\ Louis County, Missouri, has a total of exactly twice its two-party vote in every election from 1932 to 2016), the
@@ -157,13 +168,15 @@ the population or the land data (for example Broomfield, Colorado), and the same
 parent--child creations (La Paz from Yuma, Cibola from Valencia, Los Alamos, Menominee). Any other state-year whose
 county set differs from 2020 is excluded. Territory transfers between counties that both exist are not detected.
 
-\paragraph{Data checks and exclusions.} Of 1,008 contests in 1990--2024, 13 are excluded:
+\paragraph{Data checks and exclusions.} Of 1,008 contests in 1990--2024, 21 are excluded:
 \begin{itemize}\setlength\itemsep{0pt}
 \item six uncontested (runner-up below 5\%) and two decided in runoffs absent from the source (Louisiana 2016,
 Georgia 2020 Senate);
 \item five with missing or incomplete county returns, found by comparing each county's share of its state's vote with
 its typical share in neighbouring contests and by comparing statewide totals with the presidential total on the same
-ballot (for example Delaware 2018 Senate, where the source has only write-in votes for New Castle County).
+ballot (for example Delaware 2018 Senate, where the source has only write-in votes for New Castle County);
+\item eight Missouri Senate contests (2004--2024) missing Kansas City, found by the MEDSL comparison. A county that is
+missing in every neighbouring contest is invisible to the share test, which is why an independent source is needed.
 \end{itemize}
 Of 1,104 state-years in 1932--2020, 40 are excluded: 16 because the county set differs from 2020 (mainly Virginia
 before 1976, whose independent cities changed repeatedly), 4 because counties created between censuses hold more
@@ -175,6 +188,28 @@ fewer than 40 states pass these checks in most years; we show those years but do
 
 \section{Results}
 \label{sec:results}
+
+\subsection{The 2026 midterms}
+
+Table~\ref{tab:2026} gives the composition of each body, including seats not contested in 2026. At the default
+coefficient land changes the winner relative to the residents-only count in nine contests. Five move from the
+Democrat to the Republican: the Kansas Senate seat ($\alpha^*=1.57$), the Kansas ($0.01$) and Nevada ($2.49$)
+governorships, and Montana-1 ($1.24$) and Nevada-2 ($0.72$) in the House. Alaska's at-large seat moves from the
+Republican to the independent ($0.10$), in the weighted ranked-choice count. In the remaining three (Tennessee-5,
+Tennessee-9 and the Florida governorship) land reverses a change that counting residents had made, returning the seat
+to the Republican who won it. Inside House districts land matters little, because population density varies less within a district
+than within a state: the median absolute land effect is 0.09 points for House seats against 0.95 for Senate seats.
+No majority changes at the default; control of the governorships, the Senate and the House changes only from
+$\alpha=12.5$, $22.3$ and $344$ respectively, and the Republicans never win a House majority at any $\alpha$.
+
+\begin{table}[t]
+\centering\small
+\input{tables/tab_2026.tex}
+\caption{2026: composition of each body (Democrat--Republican[--other]), seats not contested in 2026 included; two
+House seats unresolved in the source are omitted. The last row is the smallest $\alpha$ at which the residents-only
+majority is lost.}
+\label{tab:2026}
+\end{table}
 
 \subsection{The Electoral College}
 
@@ -236,7 +271,7 @@ points towards the Republican, with no trend (within-state slope $-0.01\pm0.23$ 
 in every year); it was close to zero or negative only in 1932 and 1976, when the Democratic nominee (Roosevelt; the Georgian Carter)
 did relatively well in sparsely populated counties. From 1996 it rose steeply, at $6.8\pm0.6$ points per decade, to 22.4 points in 2020; the Heideman
 series gives 21.6 for 2024. By 2020 land voted more Republican than residents in 46 of 48 states (Figure~\ref{fig:heat}).
-The Senate shows the same rise from 1990 (Figure~\ref{fig:offices}; within-state slope $5.2\pm0.5$ points per decade).
+The Senate shows the same rise from 1990 (Figure~\ref{fig:offices}; within-state slope $5.1\pm0.5$ points per decade).
 
 \begin{figure}[t]
 \centering
@@ -301,8 +336,9 @@ missing local returns and population estimates. Results that turn on one state w
 near the default (Wisconsin 2020, Illinois 1960) need an uncertainty layer before they can carry weight.
 \item \textbf{Boundaries and land.} Land is the 2020 land area of each county; territory transfers between existing
 counties are not detected, and fresh water is excluded (Norway includes it).
-\item \textbf{Coverage.} Alaska, Hawaii and DC are not modelled; 40 of 1,104 state-years in the long series and 13 of
-1,008 recent contests are excluded for data reasons; before 1932 coverage is too thin for inference.
+\item \textbf{Coverage.} Alaska, Hawaii and DC are not modelled before 2026; 40 of 1,104 state-years in the long
+series and 21 of 1,008 contests in 1990--2024 are excluded for data reasons; before 1932 coverage is too thin for
+inference.
 \item \textbf{Aggregated minor candidates.} Before 2000 (President) and 2016 (Senate) the recent source aggregates minor
 candidates; in 20 contests the aggregate is among the top two and is treated as one candidate.
 \end{itemize}
@@ -311,8 +347,8 @@ candidates; in 20 contests the aggregate is among the top two and is treated as 
 
 All code, tests and source manifests (with SHA-256 checksums) are at \url{https://github.com/Thranduil02/norboard}.
 Raw inputs are not redistributed; each is listed with its source and licence. Upstream data issues found during this
-work (for example Delaware 2018 and New Hampshire 2016 Senate in \citealp{heideman2026}, St.\ Louis County totals
-and Delaware 1952 in \citealp{algara2021data}) are documented in the repository.
+work (for example Kansas City 2004--2024, Delaware 2018 and New Hampshire 2016 Senate in \citealp{heideman2026};
+St.\ Louis County totals and Delaware 1952 in \citealp{algara2021data}) are documented in the repository.
 
 \section*{Draft notes (remove before circulation)}
 \begin{itemize}\setlength\itemsep{0pt}
@@ -336,6 +372,8 @@ American elections: evidence from presidential, senatorial, \& gubernatorial ele
 \bibitem[Brown and Mettler(2023)]{brown2023} Brown, T.~E. and Mettler, S. Sequential polarization: the development
 of the rural--urban political divide, 1976--2020. \textit{Perspectives on Politics},
 \href{https://doi.org/10.1017/S1537592723002918}{doi:10.1017/S1537592723002918}. \todo{year, volume}.
+\bibitem[CallTheMap(2026)]{callthemap2026} CallTheMap (2026). 2026 general election results by county and race.
+\url{https://www.callthemap.com/results/data/2026/counties.csv} (accessed 2026) \todo{licence text}.
 \bibitem[Chen and Rodden(2013)]{chen2013} Chen, J. and Rodden, J. (2013). Unintentional gerrymandering: political
 geography and electoral bias in legislatures. \textit{Quarterly Journal of Political Science} 8(3), 239--269.
 \bibitem[Forstall(1995)]{forstall1995} Forstall, R.~L. (1995). Population of counties by decennial census: 1900 to
@@ -350,6 +388,9 @@ consequences of and remedies for interstate malapportionment of the U.S. House o
 \textit{Perspectives on Politics} 6(1), 89--107.
 \bibitem[Lee and Oppenheimer(1999)]{lee1999} Lee, F.~E. and Oppenheimer, B.~I. (1999). \textit{Sizing Up the Senate:
 The Unequal Consequences of Equal Representation}. University of Chicago Press.
+\bibitem[MIT Election Data and Science Lab(2026)]{medsl2025} MIT Election Data and Science Lab (2026; version 20,
+25 February 2026). County presidential election returns 2000--2024. Harvard Dataverse,
+\href{https://doi.org/10.7910/DVN/VOQCHQ}{doi:10.7910/DVN/VOQCHQ}. CC0.
 \bibitem[Rodden(2019)]{rodden2019} Rodden, J.~A. (2019). \textit{Why Cities Lose: The Deep Roots of the Urban--Rural
 Political Divide}. Basic Books.
 \end{thebibliography}

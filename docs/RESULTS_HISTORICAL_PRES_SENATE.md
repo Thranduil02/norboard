@@ -1,6 +1,7 @@
 # President 1992–2024 and Senate 1990–2024 under the fixed-maps models
 
-Run 8 December 2026: `python -I scripts/run_historical.py OUT`. Default α = 3.92; 48 contiguous states (Alaska, Hawaii
+Run 8 December 2026: `python -I scripts/run_historical.py OUT` (updated the same day: Missouri President 2004–2024 from
+MEDSL, Missouri Senate 2004–2024 excluded, candidate spellings merged; Electoral College results unchanged). Default α = 3.92; 48 contiguous states (Alaska, Hawaii
 and DC are not in the county source and keep their certified results). Definitions: `docs/METHODOLOGY_FIXED_MAPS.md`.
 Inputs and checksums: `data/manifests/external_sources.csv`.
 
@@ -18,7 +19,7 @@ Inputs and checksums: `data/manifests/external_sources.csv`.
 - **Certified electors:** National Archives, every year; the rebuilt pledged Electoral College reproduces the certified
   result in every year except for faithless electors (2004, 2016) and DC's abstaining elector (2000).
 
-## Data checks and exclusions (13 of 1,008 contests)
+## Data checks and exclusions (21 of 1,008 contests)
 
 | Contest | Reason |
 |---|---|
@@ -29,6 +30,7 @@ Inputs and checksums: `data/manifests/external_sources.csv`.
 | Senate 2002 TX | El Paso County at under half its usual share of the state vote |
 | Senate 1992 FL | Marion County at under half its usual share |
 | Senate 1992 LA | October open primary; statewide total 47% of the November presidential total |
+| Senate MO 2004, 2006, 2010, 2012, 2016, 2018, 2022, 2024 | Kansas City missing from the source (found by the MEDSL county comparison) |
 
 - Completeness test: a county is suspect when its share of the state's votes is under half its median share in other
   contests within four years; a contest is excluded when suspect counties hold over 1% of the state's population.

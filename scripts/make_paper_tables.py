@@ -91,6 +91,39 @@ def decomposition(work):
             + body + '\n\\bottomrule\n\\end{tabular}\n')
 
 
+def _holder(seg, total):
+    for k in ('D', 'R', 'O'):
+        if seg.get(k, 0) * 2 > total:
+            return k
+    return 'none'
+
+
+def y2026(work):
+    s = json.load(open(work / 'out_models/models_2026_summary.json'))
+    labels = [('actual', 'Actual'), ('M1', 'Residents, no land'), ('M2', '$\\alpha=3.92$'),
+              ('M3', 'Ballot weighting, $\\alpha=3.92$'), ('M4', 'Land only')]
+    rows = []
+    for k, lab in labels:
+        cells = []
+        for o in ('House', 'Senate', 'Governor'):
+            t = s['tallies'][o][k]
+            c = f"{t.get('D', 0)}--{t.get('R', 0)}"
+            if t.get('O'):
+                c += f"--{t['O']}"
+            cells.append(c)
+        rows.append(f"{lab} & " + ' & '.join(cells) + ' \\\\')
+    thr = []
+    for o in ('House', 'Senate', 'Governor'):
+        cur = s['seat_curves'][o]
+        tot = sum(v for kk, v in cur[0].items() if kk in ('D', 'R', 'O', 'unresolved'))
+        h0 = _holder(cur[0], tot)
+        ch = next((seg['alpha_from'] for seg in cur[1:] if _holder(seg, tot) != h0), None)
+        thr.append('---' if ch is None else f'{ch:.2f}')
+    rows.append('\\midrule\nMajority changes at $\\alpha$ & ' + ' & '.join(thr) + ' \\\\')
+    return ('\\begin{tabular}{llll}\n\\toprule\nModel & House & Senate & Governors \\\\\n\\midrule\n'
+            + '\n'.join(rows) + '\n\\bottomrule\n\\end{tabular}\n')
+
+
 def main(work, out):
     work, out = Path(work), Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -98,6 +131,7 @@ def main(work, out):
     (out / 'tab_ec_long.tex').write_text(ec_long(work))
     (out / 'tab_senate.tex').write_text(senate(work))
     (out / 'tab_decomposition.tex').write_text(decomposition(work))
+    (out / 'tab_2026.tex').write_text(y2026(work))
 
 
 if __name__ == '__main__':
