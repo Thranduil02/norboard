@@ -13,30 +13,31 @@
 \setlength{\parskip}{0.6em}
 \newcommand{\todo}[1]{\textcolor{red!70!black}{[#1]}}
 
-\title{Weighting territory: a Norwegian-style area factor\\ applied to US elections, 1932--2026}
+\title{Weighting territory: a Norwegian-style area factor\\ applied to US elections, 1900--2026}
 \author{George Parish\\ \small King's College London}
-\date{\small Draft v0.2 --- 8 December 2026 --- not for circulation}
+\date{\small Draft v0.3 --- 8 December 2026 --- not for circulation}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Norway apportions parliamentary seats between its constituencies in proportion to population plus 1.8 times area in
-square kilometres. We ask what the analogous rule would do to single-winner contests in the United States
-if each county's result counted in proportion to its population plus $\alpha$ times its land area. The weighted margin
-is an exact mixture of the population-weighted margin $S_P$ and the area-weighted margin $S_A$, so the effect of land
-is $\lambda(S_A-S_P)$, where $\lambda$ is land's share of the total weight, and a contest changes winner at the critical
-coefficient $\alpha^*=\rho\,|S_P/S_A|$ whenever $S_P$ and $S_A$ have opposite signs ($\rho$ is the state's population
-density). We fix $\alpha=3.92$, the value that gives land the same share of weight in the United States as in Norway's
-2025 apportionment (9.5\%), and apply it to county returns for President (1932--2024) and Senate (1990--2024) in the 48
-contiguous states, and to the 2026 midterms. The gap $G=S_A-S_P$ was small and stable from 1936 to 1996 (mean 3.6 points towards the
-Republican; within-state trend $-0.01\pm0.23$ points per decade), then grew by $6.8\pm0.6$ points per decade to 22
-points in 2020. Between 1936 and 2020 land's share of the weight halved as population grew, offsetting about 40\% of
-the gap's effect. At $\alpha=3.92$ land weighting changes the presidential winner in 2020 (from $\alpha=3.62$) and would
-have left no Electoral College majority in 1960; in 2016 and 2000 counting residents rather than voters would have
-changed the result before land is added. In 2026 land changes the winner in nine contests but no chamber majority;
-majorities change only above $\alpha\approx12.5$ (governors), 22 (Senate) and 344 (House). The effect of weighting territory in US elections is almost entirely a
-product of the urban--rural realignment of the last three decades.
+square kilometres. We ask what the analogous rule would do in the United States, in two forms: weighting each
+county's result inside a statewide contest by its population plus $\alpha$ times its land area, and apportioning House
+seats (and so electors) between states on the same base. Inside a contest the weighted margin is an exact mixture of
+the population-weighted margin $S_P$ and the area-weighted margin $S_A$, so the effect of land is $\lambda(S_A-S_P)$,
+where $\lambda$ is land's share of the weight, and a contest changes winner at $\alpha^*=\rho\,|S_P/S_A|$ whenever
+$S_P$ and $S_A$ have opposite signs ($\rho$ is density). We fix $\alpha=3.92$, which gives land Norway's 2025 share of
+the weight (9.5\%), and apply it to 4,899 contests in the contiguous states --- President 1900--2024, Senate
+1914--2026, governors 1900--2026 and House 2026 --- and to every House apportionment from 1910 to 2020. In all three
+statewide offices the gap $G=S_A-S_P$ was small and flat for most of the century (within-state trend 0.1--0.4 points
+per decade before 1996) and has risen by 6--7 points per decade since the 1990s, to about 20 points; the estimated
+break is 1993 for President and about 2003 for Senate and governors. Since 2000 all 50 land-caused changes of winner,
+across the four offices, go to the Republican; before 1990 they went both ways. Land weighting changes the 2020
+presidential winner (from $\alpha=3.62$) and would have left no Electoral College majority in 1960. Apportioning the
+House on land moves 17--41 seats between states, helped the Democrat in 1916--1932 and the Republican in every
+election since 1988 (by up to 17 electors), but changes no presidential winner at the default. The partisan effect of
+weighting territory in US elections is a product of the urban--rural realignment of the last three decades.
 \end{abstract}
 
 \section{Introduction}
@@ -58,11 +59,13 @@ kind would do to US results, or how its effect has changed over time.
 We make three contributions. First, we show that for any statewide contest the land-weighted margin is an exact convex
 combination of the population-weighted and area-weighted margins. Everything about the counterfactual --- its
 direction, its size and the coefficient at which it changes the winner --- follows from three numbers per contest:
-the two margins and the state's density. Second, we compute the counterfactual for the 2026 midterms (House, Senate and governors), for every
-presidential and Senate contest in the contiguous states from 1990 to 2024, and for the presidency back to 1932, using population for the
-election year and a fixed land basis. Third, we show that the effect of land was modest and constant for sixty years
-and has grown about fivefold since 1996, and that this growth comes entirely from the widening gap between how sparse
-and dense counties vote; land's share of the weight has in fact halved.
+the two margins and the state's density. Second, we compute the counterfactual for every presidential, Senate and gubernatorial contest in the contiguous
+states for which county population exists (from 1900), for the 2026 House, and --- as the faithful analogue of
+Norway's rule --- for every apportionment of the House between states from 1910 to 2020 and every Electoral College
+from 1912 to 2024. Third, we show that the effect of land was modest and constant for most of the century in all three
+statewide offices, turned sharply upwards in the 1990s, and since 2000 has run in one partisan direction only; the
+growth comes entirely from the widening gap between how sparse and dense counties vote, since land's share of the
+weight has in fact fallen.
 
 The exercise is descriptive. It holds voters' choices fixed and asks how the same returns would aggregate under a
 different rule; it does not predict how campaigns or voters would respond to such a rule, and it is not an argument
@@ -90,10 +93,10 @@ $\alpha$ gives land a falling share over time, as it does in Norway.
 
 \paragraph{What we model.} Norway weights territory when it decides how many seats each constituency has; inside a
 constituency every vote counts the same. The faithful US analogue would therefore be to apportion House seats, and
-hence electors, between states on $P+\alpha A$; we leave that to a companion analysis. Here we keep every US office
-as it is --- one winner per state for President and Senate --- and ask what happens if each county's result counts in
-proportion to its population plus $\alpha$ times its land area. This is a within-contest analogue rather than a
-simulation of the Norwegian system, and it isolates one question: does the party that wins the territory differ from
+hence electors, between states on $P+\alpha A$, which we do in Section~\ref{sec:apportion}. Most of the paper keeps
+every US office as it is --- one winner per state, district or seat --- and asks what happens if each county's result
+counts in proportion to its population plus $\alpha$ times its land area. This within-contest analogue is not a
+simulation of the Norwegian system, but it isolates one question: does the party that wins the territory differ from
 the party that wins the people, and by how much?
 
 \section{Models and exact identities}
@@ -154,6 +157,14 @@ correction the two sources agree on all 336 state-years: the mean absolute diffe
 all-candidate totals are unreliable in places (St.\ Louis County, Missouri, has a total of exactly twice its two-party vote in every election from 1932 to 2016), the
 long series uses two-party margins $(R-D)/(R+D)$. On the 380 state-years the two sources share, $G$ correlates at
 0.998, with a mean absolute difference of 0.66 points that reflects the different margin definitions.
+
+\paragraph{Senate and governors, 1900--2020.} County returns from the same source \citep{algara2021data}, two-party
+margins, with the same population, land and boundary rules; each contest's county shares of the state's vote are
+checked against the nearest validated presidential contest, and uncontested contests (minor party under 5\%) are
+excluded. Of 1,817 Senate contests (1914--2020) 1,531 are used; of 1,871 gubernatorial contests (1900--2020), 1,493.
+
+\paragraph{Apportionment.} State apportionment populations and seats for every census from 1910 to 2020 come from the
+Census Bureau's historical apportionment table; state land area is the 2020 block land area.
 
 \paragraph{Population.} The resident population of the election year: Census decennial counts 1900--1990
 \citep{forstall1995}, interpolated geometrically between censuses, and Census July~1 intercensal and Vintage 2025
@@ -319,6 +330,62 @@ urban counties voted almost alike until the early 1990s and have diverged since.
 that divergence into its consequence under an explicit, internationally used representation rule, and to show that
 before the mid-1990s such a rule would have had little partisan effect in the United States.
 
+\subsection{All statewide offices since 1900}
+
+The same pattern appears in Senate (from 1914, when senators were first elected by popular vote) and governor
+contests, computed from the county returns of \citet{algara2021data} with the same population, land and checks (each
+contest's county shares are also checked against the nearest validated presidential contest; Southern contests
+before the 1960s are often excluded as uncontested). Figure~\ref{fig:alloffices} and Table~\ref{tab:breaks} show
+that in all three offices the gap was flat for most of the century and has risen by 6--7 points per decade since the
+1990s. A two-segment trend fitted by least squares puts the break at 1993 for President (90\% bootstrap interval
+1991--1994) and at 2003 for Senate and governors, less precisely (1990--2007 and 1983--2007). Before 1990, land-caused
+changes of winner went both ways: 4 of 28 presidential state results, 8 of 52 Senate contests and 12 of 50
+governorships moved to the Democrat, all before 1995. Since 2000 all 50 land-caused changes across President,
+Senate, governors and the 2026 House go to the Republican.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../report/figures/fig_all_offices.pdf}
+\caption{Mean over contests by two-year cycle: gap $G$, land effect at $\alpha=3.92$ and land share. Lines: two-party
+margins, 1900--2020; circles: 2022--2026; diamond: House 2026.}
+\label{fig:alloffices}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\input{../report/tables/tab_breaks.tex}
+\caption{Within-state trend in $G$ (points per decade; state fixed effects, standard errors clustered by state) before
+and from 1996, and the break year of a continuous two-segment trend with a 90\% interval from 200 bootstrap
+resamples of states. President from 1932, Senate and governors from 1920, to 2020.}
+\label{tab:breaks}
+\end{table}
+
+\section{Apportioning seats between states}
+\label{sec:apportion}
+
+We apportion the House between states on $P_s+\alpha A_s$, using each census's apportionment population and the
+method then in use (Webster in 1910 and 1930, Huntington--Hill since 1940, every state at least one seat); with
+$\alpha=0$ our code reproduces all eleven actual apportionments from 1910 to 2020 exactly. Each state's electors are
+its seats plus two, and go to the state's actual pledged winner. At $\alpha=3.92$ the rule moves 41 seats in 1910 and
+17 in 2020, from the populous Northeast, Midwest and, lately, California and Florida to the large Western states and,
+from 1960, Alaska (7--11 seats). The number falls because land's share of the national base falls from 23\% to 10\%;
+re-matching $\alpha$ at each census to Norway's 9.5\% share moves a steady 16--20 seats.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../report/figures/fig_apportionment.pdf}
+\caption{Left: House seats that change state. Right: electors gained by the Republican nominee when electors are
+apportioned on $P+3.92A$, holding each state's winner fixed.}
+\label{fig:apportion}
+\end{figure}
+
+The partisan direction reverses over the century (Figure~\ref{fig:apportion}). In 1916--1932 and in 1948 the
+sparsely populated West and South voted Democratic, and the rule helped the Democratic nominee (by 28 electors in
+1916). In every election since 1988 it has helped the Republican, by 4--17 electors. It never changes the national
+winner at the default; the first changes come at $\alpha=8.0$ (1976) and $13.4$ (1960, no majority). Between-state
+apportionment is a much weaker lever than within-state weighting, because it only resizes states whose winners are
+fixed, whereas within-state weighting can change who wins a large state.
+
 \section{Limitations}
 \label{sec:limits}
 
@@ -326,8 +393,9 @@ before the mid-1990s such a rule would have had little partisan effect in the Un
 \item \textbf{Fixed behaviour.} The counterfactual holds every vote fixed. Under a different rule campaigns, turnout
 and candidates would change. The results describe how today's returns map onto a different aggregation, not what
 would have happened.
-\item \textbf{Within-contest analogue.} Norway weights seats between constituencies, not votes within them
-(Section~\ref{sec:norway}). The between-state apportionment analogue is the next step.
+\item \textbf{Two analogues.} Norway weights seats between constituencies, not votes within them
+(Section~\ref{sec:norway}). The between-state analogue (Section~\ref{sec:apportion}) moves House seats but we do not
+translate them into party seats, which would need a model of how new districts vote.
 \item \textbf{Counties as units.} Weighting counties assigns each county's average margin to all of its land. If sparse
 precincts inside counties lean the same way as sparse counties, county aggregation understates $G$. A precinct-level
 check for 2016--2024 is planned.
@@ -352,7 +420,7 @@ St.\ Louis County totals and Delaware 1952 in \citealp{algara2021data}) are docu
 
 \section*{Draft notes (remove before circulation)}
 \begin{itemize}\setlength\itemsep{0pt}
-\item \todo{Between-state apportionment of House seats and electors on $P+\alpha A$ (the faithful Norwegian analogue).}
+\item \todo{Historical within-district House series (needs county-by-district population and area for past plans).}
 \item \todo{Uncertainty for close contests; precinct-level check of county aggregation; fresh-water variant.}
 \item \todo{Systematic literature search (Web of Science/Scopus) to confirm novelty; a web search on 8 December 2026
 found no prior application of a population-plus-area weighting to US returns.}
